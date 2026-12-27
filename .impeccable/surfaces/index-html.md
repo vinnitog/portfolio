@@ -39,7 +39,7 @@ related_targets: []
 | Rota e nós | Pipeline contínua de oito etapas com pulso e evidência móvel | SVG inline responsivo + botões semânticos |
 | Ícones técnicos | Traço uniforme, sem emoji | SVG inline autorado |
 | Evidência ativa | Painel único ligado ao nó em foco | HTML/CSS/JS; conteúdo real por camada |
-| Projetos | VerbaJus como case principal e cinco projetos em ledger compacto | Lista e links semânticos + CSS responsivo |
+| Projetos | MQI como case principal de QA, Correio como jogo autoral e nove projetos na lista compacta | Destaque editorial, captura legendada, lista semântica e links responsivos |
 | Movimento | Desenho inicial da rota e realce contextual | CSS/JS, removido sob reduced motion |
 | Conteúdo posterior | Experiência, método, competências, projetos e contato | HTML semântico no mesmo mundo editorial |
 

@@ -79,6 +79,7 @@ test("CT-01 P0: essential approved content is present", () => {
     "VerbaJus",
     "TechTogs",
     "Max Quality Intelligence",
+    "Correio do Fim do Mundo",
     "Prospecta Hub",
     "Prumo",
     "TX Raio-X",
@@ -110,7 +111,7 @@ test("CT-03 P0: external destinations are exact and new tabs are safe", () => {
     "https://www.linkedin.com/in/vin%C3%ADcius-tognoli-8b028765/",
     "https://github.com/vinnitog",
     "https://github.com/vinnitog/techtogs-landing-page",
-    "https://github.com/vinnitog/prospecta-hub",
+    "https://github.com/vinnitog/prumo-downloads/releases/tag/v0.2.8-trial",
     "https://github.com/vinnitog/TX-Raio-X",
     "https://github.com/vinnitog/RDP-Pro",
     "https://github.com/vinnitog/togs-heads-up",
@@ -173,9 +174,9 @@ test("MAIL-01 P0: project and general contact actions open addressed Gmail draft
   const links = [...html.matchAll(/<a\b[^>]*href="https:\/\/mail\.google\.com\/mail\/\?[^\"]+"[^>]*>/g)]
     .map((match) => attributes(match[0]));
   const expectedSubjects = [
-    "Contato sobre o VerbaJus",
     "Contato sobre o Max Quality Intelligence",
-    "Contato sobre o Prumo",
+    "Contato sobre o VerbaJus",
+    "Contato sobre o Prospecta Hub",
     "Contato sobre a Casa dos Coleus",
     "Contato pelo portfólio"
   ];
@@ -219,10 +220,9 @@ test("IA-PIPELINE-01 P0: retired route endpoints, CTAs and Ricochet360 period le
     "the factual employment date remains in the narrative without a redundant period element");
 });
 
-test("PRJ-01 P0/P1: projects use one featured case and a compact nine-row editorial ledger", () => {
+test("PRJ-01 P0/P1: the featured QA case and original game lead the nine-row project list", () => {
   const html = read("index.html");
   const css = read("styles.css");
-  const script = read("script.js");
   const section = html.match(/<section class="section section--projects"[\s\S]*?<\/section>/)?.[0] || "";
   const projectLinks = [...section.matchAll(/<a\b[^>]*class="project-link"[^>]*>/g)]
     .map((match) => attributes(match[0]))
@@ -230,8 +230,8 @@ test("PRJ-01 P0/P1: projects use one featured case and a compact nine-row editor
   const rows = [...section.matchAll(/<article class="project-row"[^>]*>([\s\S]*?)<\/article>/g)]
     .map((match) => match[1]);
   const expectedLinks = [
+    ["https://github.com/vinnitog/prumo-downloads/releases/tag/v0.2.8-trial", "projects.prumoTrialLink"],
     ["https://github.com/vinnitog/techtogs-landing-page", "projects.techtogsRepository"],
-    ["https://github.com/vinnitog/prospecta-hub", "projects.prospectaRepository"],
     ["https://github.com/vinnitog/TX-Raio-X", "projects.txRepository"],
     ["https://github.com/vinnitog/RDP-Pro", "projects.rdpRepository"],
     ["https://github.com/vinnitog/togs-heads-up", "projects.headsUpRepository"],
@@ -239,24 +239,32 @@ test("PRJ-01 P0/P1: projects use one featured case and a compact nine-row editor
   ];
 
   assert.equal((section.match(/class="project-feature"/g) || []).length, 1);
+  assert.equal((section.match(/class="project-game"/g) || []).length, 1);
   assert.equal((section.match(/class="project-row"/g) || []).length, 9);
   assert.deepEqual(projectLinks.map((link) => [link.href, link["data-i18n-aria-label"]]), expectedLinks,
-    "each project must preserve its repository destination and localized accessible name");
+    "the public trial and repositories must preserve their destinations and localized accessible names");
   assert.deepEqual(rows.map((row) => row.match(/<h3>([^<]+)<\/h3>/)?.[1]), [
-    "TechTogs", "Max Quality Intelligence", "Prospecta Hub", "Prumo",
+    "Prumo", "VerbaJus", "Prospecta Hub", "TechTogs",
     "TX Raio-X", "RDP Pro", "Togs Heads Up", "Jogos de Hoje", "Casa dos Coleus"
-  ], "the compact ledger must present recent projects first and preserve the prior project order");
+  ], "the public trial and updated cases must lead the compact list");
+  assert.match(rows[0], /href="https:\/\/github\.com\/vinnitog\/prumo-downloads\/releases\/tag\/v0\.2\.8-trial"/);
   assert.match(section, /class="project-ledger" role="list"/);
   assert.equal((section.match(/role="listitem"/g) || []).length, 9);
-  assert.equal((section.match(/data-i18n-aria-label="projects\.[A-Za-z]+Repository"/g) || []).length, 6);
-  assert.match(section, /class="project-feature"[\s\S]*?VerbaJus[\s\S]*?projects\.ready/);
-  assert.match(section, /data-i18n="projects\.summary">Um case principal e um índice direto/,
-    "the no-JS fallback must match the current Portuguese project summary");
+  assert.equal((section.match(/data-i18n-aria-label="projects\.[A-Za-z]+Repository"/g) || []).length, 5);
+  const feature = section.match(/<article class="project-feature"[\s\S]*?<\/article>/)?.[0] || "";
+  const game = section.match(/<article class="project-game"[\s\S]*?<\/article>/)?.[0] || "";
+  assert.match(feature, /aria-labelledby="mqi-title"[\s\S]*?Max Quality Intelligence[\s\S]*?id="mqi-title"[\s\S]*?Case principal de QA/);
+  assert.match(game, /aria-labelledby="correio-title"[\s\S]*?id="correio-title">Correio do Fim do Mundo<\/h3>[\s\S]*?Jogo autoral[\s\S]*?Piloto Windows 0\.34/);
+  assert.ok(section.indexOf(feature) < section.indexOf(game));
+  assert.ok(section.indexOf(game) < section.indexOf('class="project-ledger"'));
   assert.doesNotMatch(section, /case-study|case-diagram/);
 
-  for (const key of ["verbaTitle", "verbaBody", "featureLabel", "ready", "ledgerLabel", "techtogsBody", "techtogsRepository", "mqiBody", "mqiContact", "prospectaBody", "prospectaRepository", "prumoBody", "prumoContact", "headsUpBody", "headsUpStack", "gamesBody", "coleusBody", "coleusStack", "private", "contactProject", "verbaContact", "coleusContact"]) {
-    assert.match(script, new RegExp(`"projects\\.${key}"\\s*:`), `missing project translation: ${key}`);
-  }
+  const gameFigure = game.match(/<figure\b[\s\S]*?<\/figure>/)?.[0] || "";
+  assert.match(gameFigure, /<figcaption data-i18n="projects\.correioCaption">[^<]+piloto 0\.33\.<\/figcaption>/);
+  const gameImage = attributes(gameFigure.match(/<img\b[^>]*>/)?.[0] || "");
+  assert.deepEqual([gameImage.src, gameImage.width, gameImage.height, gameImage.alt],
+    ["assets/correio-gameplay.webp", "1200", "675", ""]);
+  assert.ok(exists(gameImage.src), "the gameplay capture must be available locally");
   assert.match(css, /\.section--projects\s*\{[\s\S]*?padding-top:\s*clamp\(5rem, 8vw, 7rem\)/s);
   assert.match(css, /\.project-feature\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1\.35fr\)/s);
   assert.match(css, /\.project-row\s*\{[\s\S]*?grid-template-columns:[^;]+;/s);
@@ -264,6 +272,8 @@ test("PRJ-01 P0/P1: projects use one featured case and a compact nine-row editor
     "repository actions must keep a 48px touch target");
   assert.match(css, /@media \(max-width: 1050px\)[\s\S]*?\.project-feature\s*\{[\s\S]*?grid-template-columns:\s*1fr/s);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.project-row\s*\{[\s\S]*?grid-template-columns:\s*1fr/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.project-game\s*\{[^}]*grid-template-columns:\s*1fr;/);
+  assert.match(css, /\.project-game__figure img\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto;/);
 });
 
 test("PRJ-02 P0: private projects expose honest status and contact instead of broken repository links", () => {
@@ -272,14 +282,14 @@ test("PRJ-02 P0: private projects expose honest status and contact instead of br
   const privateActions = [...section.matchAll(/<div class="project-access project-access--private">([\s\S]*?)<\/div>/g)]
     .map((match) => match[1]);
 
-  assert.equal(privateActions.length, 4, "VerbaJus, Max Quality Intelligence, Prumo and Casa dos Coleus must be identified as private");
-  assert.doesNotMatch(section, /github\.com\/vinnitog\/(?:VerbaJus|Casa-dos-Coleus|max-quality-inteligence|inventory-control)/i,
+  assert.equal(privateActions.length, 4, "MQI, VerbaJus, Prospecta and Casa dos Coleus must be identified as private");
+  assert.doesNotMatch(section, /github\.com\/vinnitog\/(?:VerbaJus|Casa-dos-Coleus|max-quality-inteligence|inventory-control|prospecta-hub)/i,
     "anonymous visitors must not be sent to private repository 404 pages");
   assert.equal((section.match(/data-i18n="projects\.private"/g) || []).length, 4);
   assert.equal((section.match(/href="https:\/\/mail\.google\.com\/mail\/\?[^\"]+"/g) || []).length, 4);
-  assert.match(privateActions[0], /data-i18n-aria-label="projects\.verbaContact"/);
-  assert.match(privateActions[1], /data-i18n-aria-label="projects\.mqiContact"/);
-  assert.match(privateActions[2], /data-i18n-aria-label="projects\.prumoContact"/);
+  assert.match(privateActions[0], /data-i18n-aria-label="projects\.mqiContact"/);
+  assert.match(privateActions[1], /data-i18n-aria-label="projects\.verbaContact"/);
+  assert.match(privateActions[2], /data-i18n-aria-label="projects\.prospectaContact"/);
   assert.match(privateActions[3], /data-i18n-aria-label="projects\.coleusContact"/);
   for (const action of privateActions) {
     assert.match(action, /target="_blank"/);

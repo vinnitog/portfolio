@@ -47,7 +47,7 @@ O diferencial confirmado é a combinação de Quality Engineering, automação e
 - O wordmark, as âncoras internas do menu, o skip link e “Voltar ao início” navegam no documento atual. O retorno pelo rodapé limpa o estado da seção anterior e restaura foco visível no wordmark. Perfis, repositórios, email e demais links externos abrem em nova aba com `noreferrer`.
 - Os links externos devem abrir os perfis e repositórios públicos reais fornecidos pelo usuário. Projetos privados devem ser identificados com clareza e oferecer contato pelo compositor web do Gmail, já endereçado a `vinnitog@gmail.com`, sem encaminhar visitantes para páginas 404.
 - Divisores editoriais devem atravessar a viewport com traço pontilhado e um X terminal.
-- O app shell `portfolio-v26` deve manter os três frames do runner disponíveis offline e limpar somente versões antigas com o namespace `portfolio-v`.
+- O app shell mantém os três frames do runner e a captura do Correio disponíveis offline, com limpeza limitada a versões antigas do namespace `portfolio-v`.
 - Não inventar métricas, clientes, depoimentos ou resultados comerciais.
 - O blog é uma evolução futura e não faz parte desta primeira entrega.
 
@@ -68,19 +68,19 @@ O diferencial confirmado é a combinação de Quality Engineering, automação e
 - Perfil GitHub: https://github.com/vinnitog
 - Case TX Raio-X: https://github.com/vinnitog/TX-Raio-X — PWA para traduzir transações EVM, com Supabase Auth, ledger de créditos, Edge Functions, Mercado Pago em ambiente de teste, controles de segurança e testes.
 - Case RDP Pro: https://github.com/vinnitog/RDP-Pro — PWA B2B para Registro de Pensamentos em TCC, com experiências distintas para paciente e psicólogo, convites, autenticação, RLS, Edge Functions e compatibilidade de rotas.
-- Case VerbaJus: https://github.com/vinnitog/VerbaJus — PWA pronta para uso voltada a cálculos trabalhistas, com autenticação, casos protegidos no Supabase, memória por rubrica, 30 modelos em glossário, assinaturas Stripe, Edge Functions e Sentry. Repositório privado no momento da verificação. Conforme atualização do usuário em 2026-09-24, possui versões web e mobile; a versão mobile será submetida à Google Play Store em breve, sem alegação de publicação ou aprovação atual.
+- Case VerbaJus: ferramenta de apoio a cálculos trabalhistas com desenvolvimento em pausa, versões web e Android e exportação .PJC pela web para conferência no PJe-Calc Cidadão. O portfólio oferece contato pelo Gmail.
 - Projeto Togs Heads Up: https://github.com/vinnitog/togs-heads-up — dashboard PWA em React/Vite para clima, alertas regionais, notícias de Marília-SP e registros de bolas de fogo da NASA/JPL, com estados independentes por fonte.
 - Projeto Jogos de Hoje: https://github.com/vinnitog/jogos-de-hoje — PWA mobile-first em JavaScript para agenda, placares, transmissões e competições, com Service Worker e degradação offline.
 - Projeto Casa dos Coleus: https://github.com/vinnitog/Casa-dos-Coleus — MVP Node.js de atendimento por regras, catálogo configurável, painel protegido, base para WhatsApp Cloud API e cotações Jadlog. Repositório privado no momento da verificação.
-- Projetos recentes verificados pelos READMEs e metadados do GitHub em 2026-09-24:
+- Projetos selecionados:
   - TechTogs: https://github.com/vinnitog/techtogs-landing-page — landing page responsiva em HTML/CSS/JavaScript, com servidor Node.js e formulário demonstrativo no GitHub Pages. Repositório público.
-  - Max Quality Intelligence: repositório privado `max-quality-inteligence` — esteira local de QA em Python/SQLite, com painel, CLI, histórico, adaptadores e integração com GitHub Actions. Não apresenta integração LLM como recurso implementado.
-  - Prospecta Hub: https://github.com/vinnitog/prospecta-hub — CRM sem login, dados locais, backups JSON e busca em fontes públicas; versão de navegador e servidor Node.js/SQLite. Repositório público.
-  - Prumo: repositório privado `inventory-control` — controle de estoque para pequenas lojas com permissões, histórico e relatórios, Node.js/PostgreSQL/PGlite e versão Windows offline.
+  - Max Quality Intelligence: case principal de QA. A esteira local em Python/SQLite registra verificações, resultados e revisões pelo painel e pela CLI. O portfólio oferece contato pelo Gmail.
+  - Prospecta Hub: CRM sem login, dados locais, backups JSON e busca em fontes públicas. O repositório é privado e o portfólio oferece contato pelo Gmail.
+  - Prumo: controle de estoque offline para pequenas lojas. O trial Windows 0.2.8 e os materiais de avaliação estão na [release pública](https://github.com/vinnitog/prumo-downloads/releases/tag/v0.2.8-trial).
+  - Correio do Fim do Mundo: roguelite autoral HD-2D em Godot. O piloto Windows 0.34 tem três mapas e seis builds. A captura do Faroleiro veio do material próprio do piloto 0.33.
 - Texto profissional, experiência atual e lista de competências fornecidos diretamente pelo usuário.
 - Avatar quadrado aprovado pelo usuário, versionado em `assets/avatar-vinicius.jpg` e destinado ao hero e aos metadados sociais do portfólio.
 - Três frames 288 × 192 do runner, com proveniência individual: `assets/scroll-runner.png`, `assets/scroll-runner-frame-2.png` e `assets/scroll-runner-frame-3.png`.
-- Não há métricas de impacto, depoimentos ou cases visuais aprovados; não fabricar esses elementos.
 
 ## Product Principles
 

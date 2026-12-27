@@ -218,40 +218,53 @@
     <section class="section section--projects" id="projetos" aria-labelledby="projects-title">
       <div class="section-heading">
         <h2 id="projects-title" data-i18n="projects.title">Projetos que colocam o método em prática.</h2>
-        <p data-i18n="projects.summary">Um case principal e um índice direto de produtos, ferramentas e experimentos que já transformei em software.</p>
+        <p data-i18n="projects.summary">Ferramentas de QA, produtos e um jogo autoral que desenvolvi.</p>
       </div>
 
-      <article class="project-feature">
+      <article class="project-feature" aria-labelledby="mqi-title">
         <div class="project-feature__copy">
-          <p class="project-name">VerbaJus</p>
-          <h3 data-i18n="projects.verbaTitle">Cálculos trabalhistas com memória, casos e contexto jurídico.</h3>
-          <p data-i18n="projects.verbaBody">PWA de apoio profissional com autenticação, casos protegidos no Supabase, memória por rubrica, 30 modelos explicados em glossário e assinaturas via Stripe. Possui versões web e mobile, com submissão da versão mobile à Google Play Store prevista para breve.</p>
+          <p class="project-name">Max Quality Intelligence</p>
+          <h3 id="mqi-title" data-i18n="projects.mqiTitle">Do risco à evidência de release</h3>
+          <p data-i18n="projects.mqiBody">O Max Quality Intelligence organiza verificações de QA, executa testes e registra resultados e revisões. O painel e a CLI mostram quais evidências sustentam uma decisão de release e quais pontos ainda exigem revisão.</p>
         </div>
         <div class="project-feature__aside">
-          <p class="project-status"><strong data-i18n="projects.featureLabel">Case principal</strong><span data-i18n="projects.ready">Pronto para uso</span></p>
-          <p class="project-stack">PWA · Supabase · Stripe · Edge Functions · Sentry</p>
+          <p class="project-status"><strong data-i18n="projects.featureLabel">Case principal de QA</strong><span data-i18n="projects.mqiStatus">Esteira local de QA</span></p>
+          <p class="project-stack">Python · SQLite · CLI · GitHub Actions</p>
           <div class="project-access project-access--private">
             <span class="project-private-label" data-i18n="projects.private">Projeto privado</span>
-            <a class="project-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vinnitog%40gmail.com&amp;su=Contato%20sobre%20o%20VerbaJus" target="_blank" rel="noreferrer" aria-label="Conversar sobre o VerbaJus" data-i18n-aria-label="projects.verbaContact"><span data-i18n="projects.contactProject">Conversar sobre o projeto</span> <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vinnitog%40gmail.com&amp;su=Contato%20sobre%20o%20Max%20Quality%20Intelligence" target="_blank" rel="noreferrer" aria-label="Conversar sobre o projeto Max Quality Intelligence" data-i18n-aria-label="projects.mqiContact"><span data-i18n="projects.contactProject">Conversar sobre o projeto</span> <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
+      <article class="project-game" aria-labelledby="correio-title">
+        <div class="project-game__copy">
+          <h3 id="correio-title">Correio do Fim do Mundo</h3>
+          <p class="project-game__status"><strong data-i18n="projects.correioLabel">Jogo autoral</strong><span data-i18n="projects.correioStatus">Piloto Windows 0.34</span></p>
+          <p data-i18n="projects.correioBody">Roguelite de hordas em HD-2D. Você pedala por um mundo em ruínas e ganha poderes das encomendas que carrega. Cada entrega muda as habilidades disponíveis para o resto da rota. O piloto tem três mapas e seis builds.</p>
+          <p class="project-stack">Godot · GDScript · Windows</p>
+        </div>
+        <figure class="project-game__figure">
+          <img src="assets/correio-gameplay.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
+          <figcaption data-i18n="projects.correioCaption">O carteiro enfrenta o Faroleiro na Baixada dos Faróis em uma captura do piloto 0.33.</figcaption>
+        </figure>
+      </article>
+
       <div class="project-ledger" role="list" aria-label="Outros projetos selecionados" data-i18n-aria-label="projects.ledgerLabel">
         <article class="project-row" role="listitem">
-          <h3>TechTogs</h3>
-          <p data-i18n="projects.techtogsBody">Landing page responsiva para apresentar serviços de tecnologia, com identidade própria, fluxo demonstrativo e formulário em modo de simulação no GitHub Pages.</p>
-          <p class="project-stack">HTML · CSS · JavaScript · Node.js</p>
-          <a class="project-link" href="https://github.com/vinnitog/techtogs-landing-page" target="_blank" rel="noreferrer" aria-label="Examinar repositório da TechTogs" data-i18n-aria-label="projects.techtogsRepository"><span data-i18n="projects.repository">Examinar repositório</span> <span aria-hidden="true">↗</span></a>
+          <h3>Prumo</h3>
+          <p data-i18n="projects.prumoBody">Controle de estoque offline para pequenas lojas no Windows, com entradas, saídas, histórico e relatórios.</p>
+          <p class="project-stack">Node.js · PostgreSQL · PGlite · Electron</p>
+          <a class="project-link" href="https://github.com/vinnitog/prumo-downloads/releases/tag/v0.2.8-trial" target="_blank" rel="noreferrer" aria-label="Prumo — Trial Windows 0.2.8" data-i18n-aria-label="projects.prumoTrialLink"><span data-i18n="projects.prumoTrial">Trial Windows 0.2.8</span> <span aria-hidden="true">↗</span></a>
         </article>
 
         <article class="project-row" role="listitem">
-          <h3>Max Quality Intelligence</h3>
-          <p data-i18n="projects.mqiBody">Esteira local de QA orientada a risco e evidências, com painel, CLI, histórico de análises, adaptadores de testes e integração com GitHub Actions.</p>
-          <p class="project-stack">Python · SQLite · CLI · GitHub Actions</p>
+          <h3>VerbaJus</h3>
+          <p data-i18n="projects.verbaBody">Ferramenta de apoio a cálculos trabalhistas com versões web e Android, memória por rubrica e exportação .PJC pela web para conferência no PJe-Calc Cidadão.</p>
+          <p class="project-stack" data-i18n="projects.verbaStatus">Desenvolvimento em pausa</p>
           <div class="project-access project-access--private">
             <span class="project-private-label" data-i18n="projects.private">Projeto privado</span>
-            <a class="project-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vinnitog%40gmail.com&amp;su=Contato%20sobre%20o%20Max%20Quality%20Intelligence" target="_blank" rel="noreferrer" aria-label="Conversar sobre o Max Quality Intelligence" data-i18n-aria-label="projects.mqiContact"><span data-i18n="projects.contactProject">Conversar sobre o projeto</span> <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vinnitog%40gmail.com&amp;su=Contato%20sobre%20o%20VerbaJus" target="_blank" rel="noreferrer" aria-label="Conversar sobre o projeto VerbaJus" data-i18n-aria-label="projects.verbaContact"><span data-i18n="projects.contactProject">Conversar sobre o projeto</span> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
@@ -259,17 +272,17 @@
           <h3>Prospecta Hub</h3>
           <p data-i18n="projects.prospectaBody">CRM de prospecção sem login, com leads e histórico salvos no dispositivo, importação e exportação de backups e busca de contatos em fontes públicas.</p>
           <p class="project-stack">JavaScript · Node.js · SQLite · OpenStreetMap</p>
-          <a class="project-link" href="https://github.com/vinnitog/prospecta-hub" target="_blank" rel="noreferrer" aria-label="Examinar repositório do Prospecta Hub" data-i18n-aria-label="projects.prospectaRepository"><span data-i18n="projects.repository">Examinar repositório</span> <span aria-hidden="true">↗</span></a>
+          <div class="project-access project-access--private">
+            <span class="project-private-label" data-i18n="projects.private">Projeto privado</span>
+            <a class="project-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vinnitog%40gmail.com&amp;su=Contato%20sobre%20o%20Prospecta%20Hub" target="_blank" rel="noreferrer" aria-label="Conversar sobre o projeto Prospecta Hub" data-i18n-aria-label="projects.prospectaContact"><span data-i18n="projects.contactProject">Conversar sobre o projeto</span> <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
 
         <article class="project-row" role="listitem">
-          <h3>Prumo</h3>
-          <p data-i18n="projects.prumoBody">Controle de estoque para pequenas lojas, com entradas e saídas, histórico, permissões por equipe e relatórios. Inclui versão Windows com operação offline.</p>
-          <p class="project-stack">JavaScript · Node.js · PostgreSQL · PGlite</p>
-          <div class="project-access project-access--private">
-            <span class="project-private-label" data-i18n="projects.private">Projeto privado</span>
-            <a class="project-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vinnitog%40gmail.com&amp;su=Contato%20sobre%20o%20Prumo" target="_blank" rel="noreferrer" aria-label="Conversar sobre o Prumo" data-i18n-aria-label="projects.prumoContact"><span data-i18n="projects.contactProject">Conversar sobre o projeto</span> <span aria-hidden="true">↗</span></a>
-          </div>
+          <h3>TechTogs</h3>
+          <p data-i18n="projects.techtogsBody">Landing page responsiva para apresentar serviços de tecnologia, com identidade própria, fluxo demonstrativo e formulário em modo de simulação no GitHub Pages.</p>
+          <p class="project-stack">HTML · CSS · JavaScript · Node.js</p>
+          <a class="project-link" href="https://github.com/vinnitog/techtogs-landing-page" target="_blank" rel="noreferrer" aria-label="Examinar repositório da TechTogs" data-i18n-aria-label="projects.techtogsRepository"><span data-i18n="projects.repository">Examinar repositório</span> <span aria-hidden="true">↗</span></a>
         </article>
 
         <article class="project-row" role="listitem">
@@ -306,7 +319,7 @@
           <p class="project-stack" data-i18n="projects.coleusStack">Node.js · WhatsApp Cloud API · Jadlog · Segurança</p>
           <div class="project-access project-access--private">
             <span class="project-private-label" data-i18n="projects.private">Projeto privado</span>
-            <a class="project-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vinnitog%40gmail.com&amp;su=Contato%20sobre%20a%20Casa%20dos%20Coleus" target="_blank" rel="noreferrer" aria-label="Conversar sobre a Casa dos Coleus" data-i18n-aria-label="projects.coleusContact"><span data-i18n="projects.contactProject">Conversar sobre o projeto</span> <span aria-hidden="true">↗</span></a>
+            <a class="project-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vinnitog%40gmail.com&amp;su=Contato%20sobre%20a%20Casa%20dos%20Coleus" target="_blank" rel="noreferrer" aria-label="Conversar sobre o projeto Casa dos Coleus" data-i18n-aria-label="projects.coleusContact"><span data-i18n="projects.contactProject">Conversar sobre o projeto</span> <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
