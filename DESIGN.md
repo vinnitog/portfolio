@@ -208,7 +208,7 @@ O tema escuro é o estado inicial, inclusive quando storage está vazio, inváli
 
 O sistema usa um contêiner fluido de 94% da viewport limitado a 1480px, reduzido para 90% e 42rem abaixo de 760px. O desktop alterna composições assimétricas de duas colunas, rotas horizontais e grandes intervalos verticais; o conteúdo não se converte em uma grade uniforme de módulos.
 
-As seções recebem respiro vertical fluido entre 6rem e 11rem e terminam em caminhos SVG curvos, tracejados e responsivos que atravessam 100vw como rotas de mapa do tesouro. Um X âmbar de 1.15rem fecha cada percurso no lado direito. O hero combina resumo informal e pipeline alinhados pelo mesmo gutter fluido, sem uma seção Sobre ou faixa de experiência intermediária; Experiência é a primeira seção editorial seguinte. Cabeçalhos combinam texto dominante com contexto lateral. Projetos apresenta VerbaJus como único case principal e comprime TX Raio-X, RDP Pro, Togs Heads Up, Jogos de Hoje e Casa dos Coleus em um índice editorial linear; listas de competência mantêm uma estrutura fácil de varrer.
+As seções recebem respiro vertical fluido entre 6rem e 11rem e terminam em caminhos SVG curvos, tracejados e responsivos que atravessam 100vw como rotas de mapa do tesouro. Um X âmbar de 1.15rem fecha cada percurso no lado direito. O hero combina resumo informal e pipeline alinhados pelo mesmo gutter fluido, sem uma seção Sobre ou faixa de experiência intermediária; Experiência é a primeira seção editorial seguinte. Cabeçalhos combinam texto dominante com contexto lateral. Projetos abre com o case principal de QA do Max Quality Intelligence, passa pelo jogo autoral Correio do Fim do Mundo e segue para a lista compacta.
 
 Em até 1050px, a rota passa a ser vertical e os layouts principais colapsam para uma coluna. O índice de projetos passa de quatro para duas colunas. Em até 760px, a navegação vira um menu explícito, ações ocupam a largura disponível, o case principal e cada linha de projeto preservam a sequência vertical, e os alvos táteis mantêm pelo menos 48px de altura.
 
@@ -262,7 +262,7 @@ Compactos e informativos, nunca decorativos.
 
 ### Project Feature + Ledger
 
-A seção Projetos mantém VerbaJus em um destaque editorial único, dividido entre narrativa e metadados, com regras superior e inferior e sem fundo de card. Os outros nove projetos formam uma lista linear separada por regras finas: nome, resumo verificável, stack e ação externa. TechTogs, Max Quality Intelligence, Prospecta Hub e Prumo aparecem primeiro, seguidos pelos cinco projetos anteriores. Projetos públicos apontam diretamente para o repositório; VerbaJus, Max Quality Intelligence, Prumo e Casa dos Coleus são identificados como privados e oferecem contato, sem links anônimos quebrados. Em até 1050px cada linha usa duas colunas; em até 760px vira uma coluna, preservando a ordem semântica. O ledger expõe semântica de lista, e cada ação possui nome acessível específico do projeto, além de `target="_blank"` e `noreferrer`.
+O destaque do Max Quality Intelligence usa narrativa e metadados, com regras superior e inferior. O Correio do Fim do Mundo apresenta texto e captura legendada na mesma faixa editorial e empilha as duas partes em até 760px. As nove linhas seguintes distribuem nome, resumo, metadados e ação externa. Prumo aponta para a release do trial; o Prospecta Hub oferece contato por Gmail, como MQI, VerbaJus e Casa dos Coleus. Em até 1050px cada linha usa duas colunas e em até 760px vira uma coluna. A lista mantém a ordem do documento e os links externos têm nomes acessíveis específicos, `target="_blank"` e `noreferrer`.
 
 ### Cards / Containers
 
@@ -308,7 +308,7 @@ O runner é um personagem pixel art decorativo composto por três PNGs de 288 ×
 - **Direction & Progress:** a posição horizontal acompanha `scrollY / scrollRange` dentro da largura real do header; deltas maiores que 1 invertem direção, trail e sprite.
 - **Scheduling:** scroll passivo e resize compartilham um único `requestAnimationFrame`; o estado `is-running` termina 160ms após o último render.
 - **Reduced Motion:** quando `prefers-reduced-motion: reduce` está ativo, o setup não registra listeners e o CSS remove o runner por completo.
-- **Offline:** os três PNGs e os demais arquivos essenciais pertencem ao app shell `portfolio-v26`; cada frame mantém proveniência individual e a limpeza preserva caches externos ao namespace `portfolio-v`.
+- **Offline:** os três PNGs, a captura WebP do Correio e os demais arquivos essenciais pertencem ao app shell. Cada imagem mantém proveniência individual e a limpeza preserva caches externos ao namespace `portfolio-v`.
 
 ## Do's and Don'ts
 

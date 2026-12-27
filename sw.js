@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "portfolio-v";
-const CACHE_NAME = "portfolio-v26";
+const CACHE_NAME = "portfolio-v27";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const APP_SHELL = [
   "./assets/icon-512.png",
   "./assets/icon-maskable-512.png",
   "./assets/avatar-vinicius-128.jpg",
+  "./assets/correio-gameplay.webp",
   "./assets/scroll-runner.png",
   "./assets/scroll-runner-frame-2.png",
   "./assets/scroll-runner-frame-3.png",

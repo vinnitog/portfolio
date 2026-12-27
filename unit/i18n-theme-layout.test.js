@@ -283,24 +283,62 @@ test("UX9-I18N-02 P0: PT and EN dictionaries have parity and cover the HTML cont
   }
 });
 
-test("PRJ-03 P1: VerbaJus platforms and upcoming store submission remain accurate in PT, EN and no-JS fallback", () => {
+test("PRJ-03 P1: project copy and accessible actions agree across PT fallback, EN and PT restore", () => {
   const harness = createHarness();
-  const description = harness.translated.find((element) => element.dataset.i18n === "projects.verbaBody");
-  const fallback = html.match(/<p\b[^>]*data-i18n="projects\.verbaBody"[^>]*>([\s\S]*?)<\/p>/)?.[1];
+  const { TRANSLATIONS } = harness.exports;
+  const projectMarkup = html.match(/<section class="section section--projects"[\s\S]*?<\/section>/)?.[0] || "";
+  const projectTexts = [...projectMarkup.matchAll(/<(\w+)\b[^>]*data-i18n="(projects\.[^"]+)"[^>]*>([^<]+)<\/\1>/g)];
+  const projectLabels = extractTags("data-i18n-aria-label").filter((tag) => tag["data-i18n-aria-label"].startsWith("projects."));
+  const changedLinks = new Map([
+    ["projects.mqiContact", "projects.contactProject"],
+    ["projects.verbaContact", "projects.contactProject"],
+    ["projects.prospectaContact", "projects.contactProject"],
+    ["projects.prumoTrialLink", "projects.prumoTrial"]
+  ]);
 
-  assert.ok(description, "the featured project must render its localized description");
-  assert.equal(fallback, description.textContent, "the no-JS fallback must match the default PT copy");
-  assert.match(description.textContent, /versões web e mobile/);
-  assert.match(description.textContent, /submissão da versão mobile à Google Play Store prevista para breve/);
-  assert.doesNotMatch(description.textContent, /(?:disponível|publicad[ao]|lançad[ao]|aprovad[ao])\s+(?:na|pela)\s+(?:Google\s+)?Play Store/i);
+  assert.ok(projectTexts.length > 0);
+  assert.ok(projectLabels.length > 0);
+  for (const [, , key, fallback] of projectTexts) {
+    assert.equal(fallback, TRANSLATIONS.pt[key], "PT text fallback must match runtime: " + key);
+  }
+  for (const tag of projectLabels) {
+    const key = tag["data-i18n-aria-label"];
+    assert.equal(tag["aria-label"], TRANSLATIONS.pt[key], "PT label fallback must match runtime: " + key);
+  }
+
+  const currentText = (key) => harness.translated.find((element) => element.dataset.i18n === key)?.textContent;
+  const currentLabel = (key) => harness.ariaTranslated.find((element) => element.dataset.i18nAriaLabel === key)?.getAttribute("aria-label");
+  const verifyProjects = (language) => {
+    for (const [, , key] of projectTexts) {
+      assert.equal(currentText(key), TRANSLATIONS[language][key], "project text should follow language: " + key);
+    }
+    for (const tag of projectLabels) {
+      const key = tag["data-i18n-aria-label"];
+      assert.equal(currentLabel(key), TRANSLATIONS[language][key], "project label should follow language: " + key);
+    }
+    for (const [labelKey, textKey] of changedLinks) {
+      const label = currentLabel(labelKey);
+      const text = currentText(textKey);
+      assert.ok(label && text && label.includes(text), "accessible name must contain the visible label: " + labelKey);
+    }
+    assert.doesNotMatch(currentText("projects.verbaBody"), /(?:Google\s+)?Play Store/i);
+  };
+
+  verifyProjects("pt");
+  assert.equal(currentText("projects.verbaStatus"), "Desenvolvimento em pausa");
+  assert.match(currentText("projects.verbaBody"), /web e Android[\s\S]*?\.PJC pela web[\s\S]*?PJe-Calc/);
+  assert.equal(currentText("projects.correioStatus"), "Piloto Windows 0.34");
+  assert.equal(currentText("projects.prumoTrial"), "Trial Windows 0.2.8");
 
   harness.en.dispatch("click");
-  assert.match(description.textContent, /web and mobile versions/);
-  assert.match(description.textContent, /mobile version scheduled for submission to the Google Play Store soon/);
-  assert.doesNotMatch(description.textContent, /(?:available|published|released|approved)\s+(?:on|in|by)\s+(?:the\s+)?(?:Google\s+)?Play Store/i);
+  verifyProjects("en");
+  assert.equal(currentText("projects.verbaStatus"), "Development paused");
+  assert.match(currentText("projects.verbaBody"), /web and Android[\s\S]*?\.PJC export from the web app[\s\S]*?PJe-Calc/);
+  assert.equal(currentText("projects.correioStatus"), "Windows pilot 0.34");
+  assert.equal(currentText("projects.prumoTrial"), "Windows trial 0.2.8");
 
   harness.pt.dispatch("click");
-  assert.equal(description.textContent, fallback, "returning to PT must retain the future-submission wording");
+  verifyProjects("pt");
 });
 
 test("UX9-ROUTE-01..05/I18N-03 P0: each activation moves evidence to its node and language preserves stage", () => {
@@ -449,16 +487,16 @@ test("UX9-MOBILE-01/02 P0/P1: preference controls stay in the responsive navigat
   assert.match(css, /\.header-controls\s*\{[\s\S]*?display:\s*flex/s);
 });
 
-test("SW26-01 P0: v26 precaches the atomic localized/themed app shell", () => {
+test("SW27-01 P0: v27 precaches the atomic localized/themed app shell", () => {
   assert.match(swSource, /const CACHE_PREFIX = "portfolio-v"/);
-  assert.match(swSource, /const CACHE_NAME = "portfolio-v26"/);
+  assert.match(swSource, /const CACHE_NAME = "portfolio-v27"/);
   const shell = swSource.match(/const APP_SHELL = \[([\s\S]*?)\];/)?.[1] || "";
   for (const entry of [
     "./index.html", "./styles.css", "./script.js", "./manifest.webmanifest",
-    "./assets/icon.svg", "./assets/avatar-vinicius-128.jpg",
+    "./assets/icon.svg", "./assets/avatar-vinicius-128.jpg", "./assets/correio-gameplay.webp",
     "./assets/fonts/archivo-latin.woff2", "./assets/fonts/manrope-latin.woff2",
     "./assets/scroll-runner.png", "./assets/scroll-runner-frame-2.png", "./assets/scroll-runner-frame-3.png"
-  ]) assert.ok(shell.includes(`"${entry}"`), `missing v26 app-shell entry: ${entry}`);
+  ]) assert.ok(shell.includes(`"${entry}"`), `missing v27 app-shell entry: ${entry}`);
   assert.match(swSource, /key\.startsWith\(CACHE_PREFIX\) && key !== CACHE_NAME/);
   assert.match(swSource, /self\.skipWaiting\(\)/);
   assert.match(swSource, /self\.clients\.claim\(\)/);

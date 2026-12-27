@@ -903,6 +903,55 @@ html[data-theme="dark"] .theme-icon--moon {
   border-bottom: 1px solid var(--ink);
 }
 
+.project-game {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.project-game h3 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.85rem, 3.3vw, 3.1rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.project-game__copy > p {
+  max-width: 52ch;
+  color: var(--ink-soft);
+}
+
+.project-game__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+
+.project-game__status strong {
+  color: var(--route);
+}
+
+.project-game__figure {
+  margin: 0;
+}
+
+.project-game__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-game__figure figcaption {
+  margin-top: 0.65rem;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
 .project-name {
   margin: 0 0 1rem;
   color: var(--route);
@@ -1325,6 +1374,10 @@ html[data-theme="dark"] .theme-icon--moon {
 
   .project-feature {
     padding: 2.5rem 0;
+  }
+
+  .project-game {
+    grid-template-columns: 1fr;
   }
 
   .project-feature h3 {

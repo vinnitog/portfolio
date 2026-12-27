@@ -58,7 +58,7 @@ test("PAGES-02 P0: the uploaded _site artifact contains the complete app shell a
   assert.doesNotMatch(prepare, /cp\s+-R|cp\s+assets\/\.\s/,
     "the artifact must not copy the complete source asset tree");
   assert.match(prepare, /^\s*touch _site\/\.nojekyll\s*$/m);
-  assert.match(prepare, /test "\$\(find _site -type f \| wc -l\)" -eq 17/,
+  assert.match(prepare, /test "\$\(find _site -type f \| wc -l\)" -eq 18/,
     "the workflow should reject an unexpected artifact inventory");
   assert.match(workflow,
     /uses: actions\/upload-pages-artifact@v4\r?\n\s+with:\r?\n\s+path: _site\s*$/m,
